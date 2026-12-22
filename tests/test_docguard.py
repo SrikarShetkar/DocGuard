@@ -100,6 +100,57 @@ class TestAPI(unittest.TestCase):
             r=self.client.post("/api/extract",files={"document":("x.txt","Vendor: Cedar")},data={"schema":json.dumps(S),"ocr":"true"});self.assertEqual(r.status_code,422)
             r=self.client.post("/api/extract",files={"document":("x.txt",b"a"*(4*1024*1024+1))},data={"schema":json.dumps(S)});self.assertEqual(r.status_code,413)
             r=self.client.post("/api/extract",files={"document":("x.txt","Vendor: Cedar")},data={"schema":json.dumps(S)});self.assertEqual(r.status_code,200);self.assertEqual(r.headers["cache-control"],"no-store")
+    def test_pdf_only_automatic(self):
+        sample=self.client.get("/api/sample/pdf")
+        self.assertEqual(sample.status_code,200)
+        self.assertEqual(sample.content[:5],b"%PDF-")
+        r=self.client.post("/api/extract",files={"document":("sample.pdf",sample.content,"application/pdf")})
+        self.assertEqual(r.status_code,200)
+        report=r.json()
+        self.assertEqual(report["schema_mode"],"automatic")
+        self.assertEqual(report["summary"]["verified"],6)
+        self.assertEqual(report["fields"]["invoice_id"]["value"],"INV-2027-001")
+        self.assertEqual(report["fields"]["invoice_id"]["source"]["method"],"pdf_text")
+        self.assertIsNotNone(report["fields"]["invoice_id"]["source"]["bbox"])
+        self.assertNotIn("tax_id",report["fields"])
+        self.assertIn("prior_tax_id",report["fields"])
+    def test_template_refuses_absent_target(self):
+        sample=self.client.get("/api/sample/pdf")
+        r=self.client.post("/api/extract",files={"document":("sample.pdf",sample.content)},data={"template":"invoice"})
+        self.assertEqual(r.status_code,200)
+        fields=r.json()["fields"]
+        self.assertIsNone(fields["tax_id"]["value"])
+        self.assertEqual(fields["total"]["value"],1250.5)
+        self.assertEqual(r.json()["summary"]["verified"],5)
+        self.assertEqual(r.json()["summary"]["refused"],1)
+    def test_plain_field_names_without_json(self):
+        r=self.client.post("/api/extract",files={"document":("x.txt","ID: 00021\nVendor: Cedar")},data={"field_labels":"ID\nMissing field"})
+        self.assertEqual(r.status_code,200)
+        self.assertEqual(r.json()["fields"]["id"]["value"],"00021")
+        self.assertIsNone(r.json()["fields"]["missing_field"]["value"])
+    def test_automatic_conflicts(self):
+        r=self.client.post("/api/extract",files={"document":("x.txt","Total: 50\nTotal: 60\nTax ID: N/A")})
+        self.assertEqual(r.status_code,200)
+        self.assertEqual(r.json()["fields"]["total"]["reason_code"],"ambiguous_evidence")
+        self.assertIsNone(r.json()["fields"]["tax_id"]["value"])
+    def test_unstructured_pdf_still_returns_text(self):
+        with fitz.open() as doc:
+            p=doc.new_page();p.insert_text((50,80),"This report contains narrative text without named fields.");pdf=doc.tobytes()
+        r=self.client.post("/api/extract",files={"document":("unstructured.pdf",pdf)})
+        self.assertEqual(r.status_code,200)
+        self.assertEqual(r.json()["fields"],{})
+        self.assertTrue(r.json()["source_lines"])
+        self.assertTrue(r.json()["warnings"])
+    def test_scan_reports_unreadable_without_ocr(self):
+        with fitz.open() as doc:
+            doc.new_page();pdf=doc.tobytes()
+        r=self.client.post("/api/extract",files={"document":("scan.pdf",pdf)})
+        self.assertEqual(r.status_code,200)
+        self.assertEqual(r.json()["fields"],{})
+        self.assertTrue(any("no readable text" in w.lower() for w in r.json()["warnings"]))
+    def test_conflicting_mode_inputs_rejected(self):
+        r=self.client.post("/api/extract",files={"document":("x.txt","Vendor: Cedar")},data={"schema":json.dumps(S),"template":"invoice"})
+        self.assertEqual(r.status_code,422)
     def test_bad_schema(self):
         r=self.client.post("/api/extract",files={"document":("x.txt","hello")},data={"schema":"{"});self.assertEqual(r.status_code,422)
     def test_bad_document(self):

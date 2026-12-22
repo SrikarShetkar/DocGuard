@@ -9,3 +9,7 @@ Vercel serves the existing FastAPI app through `app.py`; the browser interface a
 - Local CLI and FastAPI keep their 20 MiB upload limit and optional OCR when Tesseract is installed.
 
 To run the hosted profile locally: `python -m uvicorn app:app`. To run the original local profile: `docguard serve`.
+
+## PDF-first extraction
+
+Upload a text-based PDF or TXT directly with no schema. Automatic mode discovers explicit label/value lines (values remain strings to preserve IDs). It cannot infer which missing fields you want. Select Invoice, Contract or Research Report for predefined typed fields, or enter individual field names to test refusal. Custom JSON is optional. Documents with no explicit labels still show extracted source text rather than invented fields. Use local OCR for image-only documents.

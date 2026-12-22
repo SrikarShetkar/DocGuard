@@ -7,18 +7,31 @@
   <div class="sidebar-bottom"><div class="model-status" id="engine-status"><i></i> Strict baseline</div><small id="privacy-note">v0.1.0 · Research prototype</small></div>
 </aside>
 <main id="workspace">
-<header><div class="crumb">Workspace <span>/</span> New extraction</div><button class="button secondary" id="sample">Load sample invoice <span>↗</span></button></header>
+<header><div class="crumb">Workspace <span>/</span> New extraction</div><button class="button secondary" id="sample">Load sample PDF <span>↗</span></button></header>
 <section class="hero"><div><p class="eyebrow">DOCUMENT INTELLIGENCE</p><h1>Extract only what<br>the evidence supports<span class="dot">.</span></h1><p class="muted">Turn documents into structured, traceable JSON. Missing or conflicting evidence returns an explicit refusal.</p></div><div class="hero-detail"><div class="hero-icon">✓</div><strong>Verify, then extract.</strong><small>No inferred values in strict mode.</small></div></section>
 <section class="setup">
 <div class="panel"><div class="panel-top"><span class="step">01</span><h2>Source document</h2></div><label class="drop" id="drop" for="file"><div class="upload-icon">↑</div><strong id="filename">Drop a document here</strong><small id="upload-hint">or browse files · PDF, TXT</small><input id="file" type="file" accept=".pdf,.txt,application/pdf,text/plain"></label><label class="check"><input type="checkbox" id="ocr"> <span id="ocr-hint">Enable OCR for scanned pages</span></label></div>
-<div class="panel"><div class="panel-top"><span class="step">02</span><h2>Extraction schema</h2><button class="link" id="format">Format JSON</button></div><textarea id="schema" aria-label="JSON extraction schema" spellcheck="false" placeholder='{"type":"object","properties":{"invoice_id":{"type":"string"}}}'></textarea><div class="small muted">Supported: string, number, integer, boolean · up to 400 fields</div></div>
+<div class="panel"><div class="panel-top"><span class="step">02</span><h2>What should DocGuard extract?</h2></div>
+<label class="mode-label" for="mode">Extraction mode</label>
+<select id="mode" class="mode-select">
+  <option value="auto" selected>Automatic — discover fields from PDF</option>
+  <option value="invoice">Invoice — expected fields</option>
+  <option value="contract">Contract — expected fields</option>
+  <option value="report">Research report — expected fields</option>
+  <option value="fields">Specific fields — type names</option>
+  <option value="schema">Advanced — custom JSON schema</option>
+</select>
+<p id="mode-help" class="muted mode-help">Upload a PDF and click Run extraction. DocGuard detects explicit label/value pairs and shows their supporting text. No JSON file needed.</p>
+<div id="fields-config" hidden><label for="field-labels" class="mode-label">Field labels (one per line)</label><textarea id="field-labels" placeholder="Name&#10;Invoice ID&#10;Total&#10;Tax ID"></textarea><small class="muted">Any requested field without matching evidence is refused.</small></div>
+<div id="schema-config" hidden><div class="panel-top"><label for="schema" class="mode-label">JSON schema</label><button class="link" id="format">Format JSON</button></div><textarea id="schema" aria-label="JSON extraction schema" spellcheck="false" placeholder='{"type":"object","properties":{"invoice_id":{"type":"string"}}}'></textarea><div class="small muted">Supported: string, number, integer, boolean · up to 400 fields</div></div>
+</div>
 </section>
-<div class="runbar"><div><strong id="ready">Choose a document and schema</strong><small>Strict label baseline · confidence is heuristic</small></div><button class="button primary" id="run">Run extraction <span>→</span></button></div>
+<div class="runbar"><div><strong id="ready">Choose a PDF or TXT document</strong><small>Strict label baseline · confidence is heuristic</small></div><button class="button primary" id="run">Run extraction <span>→</span></button></div>
 <div id="error" role="alert" hidden></div>
 <section id="results" class="results" hidden>
 <div class="section-heading"><div><h2>Extraction report</h2><p id="meta" class="muted small"></p></div><button id="download" class="button secondary">Download JSON ↓</button></div>
 <div class="metrics"><div><small>Fields requested</small><b id="total">—</b></div><div><small><i class="green"></i> Verified</small><b id="verified">—</b></div><div><small><i class="amber"></i> Refused</small><b id="refused">—</b></div><div><small>Elapsed time</small><b id="elapsed">—</b></div></div>
-<div id="warnings" hidden class="warning"></div>
+<div id="warnings" hidden class="warning"></div><div id="auto-notice" hidden class="warning"></div>
 <div class="review"><div class="panel result-panel"><div class="panel-top"><h2>Field results</h2><div class="filters" role="group" aria-label="Filter fields"><button data-filter="all" class="selected">All</button><button data-filter="verified">Verified</button><button data-filter="refused">Refused</button></div></div><div class="table-wrap"><table><thead><tr><th>Field</th><th>Value / reason</th><th>Status</th></tr></thead><tbody id="fields"></tbody></table></div></div>
 <div class="panel source-panel"><div class="panel-top"><h2>Source evidence</h2><select id="page" aria-label="Source page"></select></div><div id="citation" class="citation">Choose a field to inspect its source.</div><div id="source" class="source"></div></div></div>
 <div class="panel json-panel"><div class="panel-top"><h2>Structured output</h2><button class="link" id="copy">Copy JSON</button></div><pre id="json"></pre></div>
