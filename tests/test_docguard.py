@@ -1,5 +1,6 @@
 import json,tempfile,unittest
 from pathlib import Path
+from unittest.mock import patch
 import fitz
 from fastapi.testclient import TestClient
 from docguard import DocGuardExtractor
@@ -92,6 +93,13 @@ class TestAPI(unittest.TestCase):
         sample=self.client.get("/api/sample").json()
         r=self.client.post("/api/extract",files={"document":(sample["filename"],sample["text"],"text/plain")},data={"schema":json.dumps(sample["schema"])})
         self.assertEqual(r.status_code,200);self.assertEqual(r.json()["summary"]["verified"],5);self.assertEqual(r.json()["summary"]["refused"],1)
+    def test_hosted_capabilities_and_limits(self):
+        with patch.dict("os.environ", {"DOCGUARD_HOSTED":"1"}):
+            caps=self.client.get("/api/health").json()
+            self.assertTrue(caps["hosted"]);self.assertFalse(caps["ocr_available"]);self.assertEqual(caps["max_upload_bytes"],4*1024*1024)
+            r=self.client.post("/api/extract",files={"document":("x.txt","Vendor: Cedar")},data={"schema":json.dumps(S),"ocr":"true"});self.assertEqual(r.status_code,422)
+            r=self.client.post("/api/extract",files={"document":("x.txt",b"a"*(4*1024*1024+1))},data={"schema":json.dumps(S)});self.assertEqual(r.status_code,413)
+            r=self.client.post("/api/extract",files={"document":("x.txt","Vendor: Cedar")},data={"schema":json.dumps(S)});self.assertEqual(r.status_code,200);self.assertEqual(r.headers["cache-control"],"no-store")
     def test_bad_schema(self):
         r=self.client.post("/api/extract",files={"document":("x.txt","hello")},data={"schema":"{"});self.assertEqual(r.status_code,422)
     def test_bad_document(self):

@@ -4,13 +4,13 @@
 <aside class="sidebar">
   <div class="brand"><div class="logo">D<span></span></div><div><strong>docguard<span class="dot">.</span></strong><small>Evidence-first extraction</small></div></div>
   <nav><a class="active" href="#workspace"> <span>▤</span> Workspace</a><a href="#results"><span>◉</span> Results & evidence</a><a href="/docs" target="_blank" rel="noreferrer"><span>↗</span> API reference</a></nav>
-  <div class="sidebar-bottom"><div class="model-status"><i></i> Local baseline online</div><small>v0.1.0 · Research prototype<br>Documents processed locally</small></div>
+  <div class="sidebar-bottom"><div class="model-status" id="engine-status"><i></i> Strict baseline</div><small id="privacy-note">v0.1.0 · Research prototype</small></div>
 </aside>
 <main id="workspace">
 <header><div class="crumb">Workspace <span>/</span> New extraction</div><button class="button secondary" id="sample">Load sample invoice <span>↗</span></button></header>
 <section class="hero"><div><p class="eyebrow">DOCUMENT INTELLIGENCE</p><h1>Extract only what<br>the evidence supports<span class="dot">.</span></h1><p class="muted">Turn documents into structured, traceable JSON. Missing or conflicting evidence returns an explicit refusal.</p></div><div class="hero-detail"><div class="hero-icon">✓</div><strong>Verify, then extract.</strong><small>No inferred values in strict mode.</small></div></section>
 <section class="setup">
-<div class="panel"><div class="panel-top"><span class="step">01</span><h2>Source document</h2></div><label class="drop" id="drop" for="file"><div class="upload-icon">↑</div><strong id="filename">Drop a document here</strong><small>or browse files · PDF, TXT · 20 MiB max</small><input id="file" type="file" accept=".pdf,.txt,application/pdf,text/plain"></label><label class="check"><input type="checkbox" id="ocr"> Enable local OCR for scanned pages</label></div>
+<div class="panel"><div class="panel-top"><span class="step">01</span><h2>Source document</h2></div><label class="drop" id="drop" for="file"><div class="upload-icon">↑</div><strong id="filename">Drop a document here</strong><small id="upload-hint">or browse files · PDF, TXT</small><input id="file" type="file" accept=".pdf,.txt,application/pdf,text/plain"></label><label class="check"><input type="checkbox" id="ocr"> <span id="ocr-hint">Enable OCR for scanned pages</span></label></div>
 <div class="panel"><div class="panel-top"><span class="step">02</span><h2>Extraction schema</h2><button class="link" id="format">Format JSON</button></div><textarea id="schema" aria-label="JSON extraction schema" spellcheck="false" placeholder='{"type":"object","properties":{"invoice_id":{"type":"string"}}}'></textarea><div class="small muted">Supported: string, number, integer, boolean · up to 400 fields</div></div>
 </section>
 <div class="runbar"><div><strong id="ready">Choose a document and schema</strong><small>Strict label baseline · confidence is heuristic</small></div><button class="button primary" id="run">Run extraction <span>→</span></button></div>

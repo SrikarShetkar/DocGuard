@@ -1,6 +1,21 @@
 "use strict";
 const $=id=>document.getElementById(id);
-let file=null,report=null,selected=null,filter="all",busy=false;
+let file=null,report=null,selected=null,filter="all",busy=false,maxUpload=4*1024*1024;
+async function loadCapabilities(){
+  try{
+    const r=await fetch("/api/health",{cache:"no-store"});
+    if(!r.ok)throw Error("Health check unavailable");
+    const c=await r.json();
+    maxUpload=c.max_upload_bytes||maxUpload;
+    $("upload-hint").textContent="or browse files · PDF, TXT · "+maxUpload/(1024*1024)+" MiB max";
+    $("ocr").disabled=!c.ocr_available;
+    if(!c.ocr_available){$("ocr").checked=false;$("ocr-hint").textContent="OCR unavailable here; use a text-based PDF or TXT."}
+    $("engine-status").textContent=c.hosted?"Hosted strict baseline":"Local strict baseline";
+    $("privacy-note").textContent=c.hosted?"Research demo · documents are sent to the hosted server. Use sample or non-sensitive files only.":"Research prototype · documents processed locally";
+  }catch(e){$("ocr").disabled=true;$("privacy-note").textContent="Server capabilities unavailable; use non-sensitive files only."}
+}
+loadCapabilities();
+
 function error(message){$("error").textContent=message;$("error").hidden=!message}
 function setFile(f){file=f;$("filename").textContent=f?f.name:"Drop a document here";$("ready").textContent=f?"Ready to inspect "+f.name:"Choose a document and schema";error("")}
 $("file").addEventListener("change",e=>setFile(e.target.files[0]||null));
@@ -17,6 +32,6 @@ function renderSource(){const el=$("source");el.replaceChildren();const page=Num
 function render(){const s=report.summary;$("results").hidden=false;$("total").textContent=s.fields;$("verified").textContent=s.verified;$("refused").textContent=s.refused;$("elapsed").textContent=s.elapsed_ms+" ms";$("meta").textContent=report.pages+" page(s) · "+report.engine.replaceAll("_"," ");$("warnings").hidden=!report.warnings.length;$("warnings").textContent=report.warnings.join("\n");$("page").replaceChildren();for(let p=1;p<=report.pages;p++){const opt=node("option","Page "+p);opt.value=p;$("page").append(opt)}$("json").textContent=JSON.stringify(report.fields,null,2);filter="all";document.querySelectorAll(".filters button").forEach(b=>b.classList.toggle("selected",b.dataset.filter==="all"));selected=null;renderFields();choose(Object.keys(report.fields)[0]);$("results").scrollIntoView({behavior:"smooth",block:"start"})}
 $("page").addEventListener("change",()=>report&&renderSource());
 document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll(".filters button").forEach(x=>x.classList.toggle("selected",x===b));renderFields()}));
-$("run").addEventListener("click",async()=>{if(busy)return;error("");if(!file){error("Select a PDF or text document first.");return}if(file.size>20*1024*1024){error("Document exceeds the 20 MiB limit.");return}try{JSON.parse($("schema").value)}catch{error("The schema must be valid JSON.");return}busy=true;$("run").disabled=true;$("run").textContent="Verifying evidence…";$("results").hidden=true;try{const form=new FormData();form.append("document",file);form.append("schema",$("schema").value);form.append("ocr",String($("ocr").checked));const res=await fetch("/api/extract",{method:"POST",body:form});const data=await res.json();if(!res.ok)throw Error(typeof data.detail==="string"?data.detail:"Extraction failed. Check document and schema.");report=data;render()}catch(e){error(e.message)}finally{busy=false;$("run").disabled=false;$("run").textContent="Run extraction →"}});
+$("run").addEventListener("click",async()=>{if(busy)return;error("");if(!file){error("Select a PDF or text document first.");return}if(file.size>maxUpload){error("Document exceeds the "+maxUpload/(1024*1024)+" MiB limit.");return}try{JSON.parse($("schema").value)}catch{error("The schema must be valid JSON.");return}busy=true;$("run").disabled=true;$("run").textContent="Verifying evidence…";$("results").hidden=true;try{const form=new FormData();form.append("document",file);form.append("schema",$("schema").value);form.append("ocr",String($("ocr").checked));const res=await fetch("/api/extract",{method:"POST",body:form});const data=await res.json().catch(()=>null);if(!res.ok||!data)throw Error(typeof data?.detail==="string"?data.detail:res.status===413?"Upload or response exceeds the hosted limit. Use a smaller document.":"Extraction failed. Check document and schema.");report=data;render()}catch(e){error(e.message)}finally{busy=false;$("run").disabled=false;$("run").textContent="Run extraction →"}});
 $("download").addEventListener("click",()=>{if(!report)return;const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"}));const a=node("a");a.href=url;a.download="docguard-report.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(JSON.stringify(report.fields,null,2));$("copy").textContent="Copied";setTimeout(()=>$("copy").textContent="Copy JSON",1300)}catch{error("Clipboard unavailable; use Download JSON.")}});

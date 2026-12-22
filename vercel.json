@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "app.py": {
+      "maxDuration": 60,
+      "includeFiles": "src/docguard/**",
+      "excludeFiles": "{tests/**,examples/**,scripts/**,docs/**,configs/**,.github/**}"
+    }
+  }
+}
