@@ -1,0 +1,49 @@
+{
+  "split": "test",
+  "documents": 10,
+  "fields": 60,
+  "answerable": 31,
+  "unanswerable": 29,
+  "claims": 31,
+  "correct_claims": 31,
+  "correct_refusals": 29,
+  "wrong_claims": 0,
+  "errors": 0,
+  "field_accuracy": 1.0,
+  "answer_precision": 1.0,
+  "answer_recall": 1.0,
+  "answer_f1": 1.0,
+  "refusal_accuracy": 1.0,
+  "wrong_claim_rate": 0.0,
+  "unsupported_field_claim_rate": 0.0,
+  "citation_accuracy_on_claims_with_gold": 1.0,
+  "valid_output_rate": 1.0,
+  "exact_document_rate": 1.0,
+  "mean_latency_ms": 2.15,
+  "scenarios": {
+    "present": {
+      "fields": 31,
+      "correct": 31
+    },
+    "distractor": {
+      "fields": 6,
+      "correct": 6
+    },
+    "missing": {
+      "fields": 10,
+      "correct": 10
+    },
+    "explicit_null": {
+      "fields": 7,
+      "correct": 7
+    },
+    "conflict": {
+      "fields": 5,
+      "correct": 5
+    },
+    "invalid": {
+      "fields": 1,
+      "correct": 1
+    }
+  }
+}

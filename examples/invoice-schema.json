@@ -1,0 +1,30 @@
+{
+  "type": "object",
+  "properties": {
+    "invoice_id": {
+      "type": "string",
+      "title": "Invoice ID"
+    },
+    "vendor": {
+      "type": "string",
+      "title": "Vendor"
+    },
+    "invoice_date": {
+      "type": "string",
+      "title": "Invoice date",
+      "format": "date"
+    },
+    "total": {
+      "type": "number",
+      "title": "Total"
+    },
+    "paid": {
+      "type": "boolean",
+      "title": "Paid"
+    },
+    "tax_id": {
+      "type": "string",
+      "title": "Tax ID"
+    }
+  }
+}

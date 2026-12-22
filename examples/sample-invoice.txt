@@ -1,0 +1,7 @@
+SYNTHETIC INVOICE
+Invoice ID: INV-2027-001
+Vendor: Cedar Office Supplies
+Invoice date: 2027-01-03
+Total: 1250.50
+Paid: No
+Prior Tax ID: TAX-999

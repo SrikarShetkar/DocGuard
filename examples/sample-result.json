@@ -1,0 +1,215 @@
+{
+  "engine": "strict_label_baseline",
+  "confidence_kind": "heuristic_not_calibrated",
+  "pages": 1,
+  "warnings": [],
+  "summary": {
+    "fields": 6,
+    "verified": 5,
+    "refused": 1,
+    "elapsed_ms": 7.25
+  },
+  "fields": {
+    "invoice_id": {
+      "value": "INV-2027-001",
+      "status": "verified",
+      "verified": true,
+      "confidence": 1.0,
+      "reason": null,
+      "reason_code": null,
+      "source": {
+        "page": 1,
+        "line": 2,
+        "text": "Invoice ID: INV-2027-001",
+        "bbox": [
+          52.0,
+          80.1,
+          186.72,
+          96.59
+        ],
+        "method": "pdf_text"
+      },
+      "evidence": []
+    },
+    "vendor": {
+      "value": "Cedar Office Supplies",
+      "status": "verified",
+      "verified": true,
+      "confidence": 1.0,
+      "reason": null,
+      "reason_code": null,
+      "source": {
+        "page": 1,
+        "line": 3,
+        "text": "Vendor: Cedar Office Supplies",
+        "bbox": [
+          52.0,
+          108.1,
+          214.07,
+          124.59
+        ],
+        "method": "pdf_text"
+      },
+      "evidence": []
+    },
+    "invoice_date": {
+      "value": "2027-01-03",
+      "status": "verified",
+      "verified": true,
+      "confidence": 1.0,
+      "reason": null,
+      "reason_code": null,
+      "source": {
+        "page": 1,
+        "line": 4,
+        "text": "Invoice date: 2027-01-03",
+        "bbox": [
+          52.0,
+          136.1,
+          184.74,
+          152.59
+        ],
+        "method": "pdf_text"
+      },
+      "evidence": []
+    },
+    "total": {
+      "value": 1250.5,
+      "status": "verified",
+      "verified": true,
+      "confidence": 1.0,
+      "reason": null,
+      "reason_code": null,
+      "source": {
+        "page": 1,
+        "line": 5,
+        "text": "Total: 1250.50",
+        "bbox": [
+          52.0,
+          164.1,
+          128.72,
+          180.59
+        ],
+        "method": "pdf_text"
+      },
+      "evidence": []
+    },
+    "paid": {
+      "value": false,
+      "status": "verified",
+      "verified": true,
+      "confidence": 1.0,
+      "reason": null,
+      "reason_code": null,
+      "source": {
+        "page": 1,
+        "line": 6,
+        "text": "Paid: No",
+        "bbox": [
+          52.0,
+          192.1,
+          98.02,
+          208.59
+        ],
+        "method": "pdf_text"
+      },
+      "evidence": []
+    },
+    "tax_id": {
+      "value": null,
+      "status": "refused",
+      "verified": false,
+      "confidence": 0.0,
+      "reason": "No explicitly labeled supporting source line found.",
+      "reason_code": "evidence_absent",
+      "source": null,
+      "evidence": []
+    }
+  },
+  "source_lines": [
+    {
+      "page": 1,
+      "line": 1,
+      "text": "SYNTHETIC INVOICE",
+      "bbox": [
+        52.0,
+        52.1,
+        172.68,
+        68.59
+      ],
+      "method": "pdf_text"
+    },
+    {
+      "page": 1,
+      "line": 2,
+      "text": "Invoice ID: INV-2027-001",
+      "bbox": [
+        52.0,
+        80.1,
+        186.72,
+        96.59
+      ],
+      "method": "pdf_text"
+    },
+    {
+      "page": 1,
+      "line": 3,
+      "text": "Vendor: Cedar Office Supplies",
+      "bbox": [
+        52.0,
+        108.1,
+        214.07,
+        124.59
+      ],
+      "method": "pdf_text"
+    },
+    {
+      "page": 1,
+      "line": 4,
+      "text": "Invoice date: 2027-01-03",
+      "bbox": [
+        52.0,
+        136.1,
+        184.74,
+        152.59
+      ],
+      "method": "pdf_text"
+    },
+    {
+      "page": 1,
+      "line": 5,
+      "text": "Total: 1250.50",
+      "bbox": [
+        52.0,
+        164.1,
+        128.72,
+        180.59
+      ],
+      "method": "pdf_text"
+    },
+    {
+      "page": 1,
+      "line": 6,
+      "text": "Paid: No",
+      "bbox": [
+        52.0,
+        192.1,
+        98.02,
+        208.59
+      ],
+      "method": "pdf_text"
+    },
+    {
+      "page": 1,
+      "line": 7,
+      "text": "Prior Tax ID: TAX-999",
+      "bbox": [
+        52.0,
+        220.1,
+        170.03,
+        236.59
+      ],
+      "method": "pdf_text"
+    }
+  ]
+}

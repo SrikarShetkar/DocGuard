@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "docguard-research"
+version = "0.1.0"
+description = "Evidence-first document extraction and refusal research toolkit"
+requires-python = ">=3.10"
+dependencies = ["PyMuPDF>=1.24,<2", "fastapi>=0.115,<1", "uvicorn>=0.30,<1", "python-multipart>=0.0.18,<1", "pydantic>=2.7,<3"]
+[project.optional-dependencies]
+test = ["httpx>=0.27,<1"]
+model = ["torch>=2.4", "transformers>=4.51,<5", "accelerate>=1.3,<2", "peft>=0.15,<1", "Pillow>=10", "bitsandbytes>=0.45"]
+[project.scripts]
+docguard = "docguard.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.setuptools.package-data]
+docguard = ["web/*"]

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b2027"><title>DocGuard • Extraction workspace</title><link rel="stylesheet" href="/assets/style.css"><script src="/assets/app.js" defer></script></head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><div class="logo">D<span></span></div><div><strong>docguard<span class="dot">.</span></strong><small>Evidence-first extraction</small></div></div>
+  <nav><a class="active" href="#workspace"> <span>▤</span> Workspace</a><a href="#results"><span>◉</span> Results & evidence</a><a href="/docs" target="_blank" rel="noreferrer"><span>↗</span> API reference</a></nav>
+  <div class="sidebar-bottom"><div class="model-status"><i></i> Local baseline online</div><small>v0.1.0 · Research prototype<br>Documents processed locally</small></div>
+</aside>
+<main id="workspace">
+<header><div class="crumb">Workspace <span>/</span> New extraction</div><button class="button secondary" id="sample">Load sample invoice <span>↗</span></button></header>
+<section class="hero"><div><p class="eyebrow">DOCUMENT INTELLIGENCE</p><h1>Extract only what<br>the evidence supports<span class="dot">.</span></h1><p class="muted">Turn documents into structured, traceable JSON. Missing or conflicting evidence returns an explicit refusal.</p></div><div class="hero-detail"><div class="hero-icon">✓</div><strong>Verify, then extract.</strong><small>No inferred values in strict mode.</small></div></section>
+<section class="setup">
+<div class="panel"><div class="panel-top"><span class="step">01</span><h2>Source document</h2></div><label class="drop" id="drop" for="file"><div class="upload-icon">↑</div><strong id="filename">Drop a document here</strong><small>or browse files · PDF, TXT · 20 MiB max</small><input id="file" type="file" accept=".pdf,.txt,application/pdf,text/plain"></label><label class="check"><input type="checkbox" id="ocr"> Enable local OCR for scanned pages</label></div>
+<div class="panel"><div class="panel-top"><span class="step">02</span><h2>Extraction schema</h2><button class="link" id="format">Format JSON</button></div><textarea id="schema" aria-label="JSON extraction schema" spellcheck="false" placeholder='{"type":"object","properties":{"invoice_id":{"type":"string"}}}'></textarea><div class="small muted">Supported: string, number, integer, boolean · up to 400 fields</div></div>
+</section>
+<div class="runbar"><div><strong id="ready">Choose a document and schema</strong><small>Strict label baseline · confidence is heuristic</small></div><button class="button primary" id="run">Run extraction <span>→</span></button></div>
+<div id="error" role="alert" hidden></div>
+<section id="results" class="results" hidden>
+<div class="section-heading"><div><h2>Extraction report</h2><p id="meta" class="muted small"></p></div><button id="download" class="button secondary">Download JSON ↓</button></div>
+<div class="metrics"><div><small>Fields requested</small><b id="total">—</b></div><div><small><i class="green"></i> Verified</small><b id="verified">—</b></div><div><small><i class="amber"></i> Refused</small><b id="refused">—</b></div><div><small>Elapsed time</small><b id="elapsed">—</b></div></div>
+<div id="warnings" hidden class="warning"></div>
+<div class="review"><div class="panel result-panel"><div class="panel-top"><h2>Field results</h2><div class="filters" role="group" aria-label="Filter fields"><button data-filter="all" class="selected">All</button><button data-filter="verified">Verified</button><button data-filter="refused">Refused</button></div></div><div class="table-wrap"><table><thead><tr><th>Field</th><th>Value / reason</th><th>Status</th></tr></thead><tbody id="fields"></tbody></table></div></div>
+<div class="panel source-panel"><div class="panel-top"><h2>Source evidence</h2><select id="page" aria-label="Source page"></select></div><div id="citation" class="citation">Choose a field to inspect its source.</div><div id="source" class="source"></div></div></div>
+<div class="panel json-panel"><div class="panel-top"><h2>Structured output</h2><button class="link" id="copy">Copy JSON</button></div><pre id="json"></pre></div>
+</section><footer>DocGuard research prototype · Strict extraction does not establish real-world truth or semantic completeness.</footer>
+</main></body></html>
